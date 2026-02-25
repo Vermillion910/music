@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Project</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .artist {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .age {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Артисты</h1>
+
+{% for artist in musics %}
+    <div class="artist">
+        <strong>{{ artist.name }}</strong><br>
+        <span class="age">Возраст: {{ artist.age }}</span>
+    </div>
+{% empty %}
+    <p>Артистов пока нет.</p>
+{% endfor %}
+
+</body>
+</html>
